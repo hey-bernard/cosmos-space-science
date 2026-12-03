@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모의고사 시험지 · COSMOS 우주과학 탐험</title>
+  <meta name="description" content="태양계 모의고사 시험지 — 왼쪽은 문제, 오른쪽은 답안지." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/exam.css" />
+</head>
+<body data-page="exam">
+  <div id="sky" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <!-- 1) 시험 고르기 -->
+  <div class="exam-pick" id="exam-pick">
+    <p class="breadcrumb"><a href="index.html">HOME</a> / EXAM</p>
+    <div class="page-hero">
+      <span class="label">03 · Mock Exam</span>
+      <h1>모의고사 시험지</h1>
+      <p>시험을 고르면 시험지가 펼쳐지고 시간이 흐르기 시작해요. 왼쪽 시험지에서 문제를 읽고, <b>오른쪽 답안지</b>에 답을 표기한 뒤 제출하세요.</p>
+    </div>
+    <h2 class="pick-title">종합 시험</h2>
+    <div class="pick-grid" id="pick-main"></div>
+    <h2 class="pick-title">천체별 시험</h2>
+    <div class="pick-grid small" id="pick-each"></div>
+  </div>
+
+  <!-- 2) 시험지 + 오른쪽 답안지 -->
+  <div class="layout exam-layout" id="exam-sheet" hidden>
+    <main class="paper" id="paper">
+      <div class="paper-head">
+        <p class="paper-kicker">COSMOS 우주과학 모의고사</p>
+        <h1 class="paper-title" id="paper-title">태양계 종합</h1>
+        <table class="paper-meta">
+          <tr>
+            <th>과목</th><td id="meta-subject">태양계</td>
+            <th>문항</th><td id="meta-count">-</td>
+            <th>시간</th><td id="meta-time">-</td>
+          </tr>
+        </table>
+        <p class="paper-note">※ 각 문항의 보기 중 알맞은 것을 하나 골라 오른쪽 답안지에 표기하시오. 시험지의 보기를 눌러도 표기됩니다.</p>
+      </div>
+
+      <div class="paper-result" id="paper-result" hidden></div>
+
+      <ol class="paper-qs" id="paper-qs"></ol>
+
+      <p class="paper-end" id="paper-end">― 끝 ―</p>
+    </main>
+
+    <aside class="omr" id="omr" aria-label="답안지">
+      <div class="omr-head">
+        <h2>답안지</h2>
+        <span class="omr-sub">OMR ANSWER SHEET</span>
+      </div>
+      <dl class="omr-info">
+        <dt>수험번호</dt><dd id="omr-no">-</dd>
+        <dt>수험자</dt><dd>게스트</dd>
+      </dl>
+      <div class="omr-timer" id="omr-timer" role="timer">
+        <span>남은 시간</span><b id="omr-time">00:00</b>
+      </div>
+      <div class="omr-progress">
+        <span id="omr-progress-text">표기 0 / 0</span>
+        <div class="progress"><div id="omr-bar"></div></div>
+      </div>
+      <div class="omr-score" id="omr-score" hidden></div>
+      <ol class="omr-grid" id="omr-grid"></ol>
+      <div class="omr-actions" id="omr-actions"></div>
+    </aside>
+  </div>
+
+  <!-- 제출 확인 -->
+  <dialog class="exam-confirm" id="exam-confirm" aria-labelledby="exam-confirm-msg">
+    <p id="exam-confirm-msg"></p>
+    <div class="exam-confirm-btns">
+      <button class="btn ghost" type="button" id="confirm-cancel">계속 풀기</button>
+      <button class="btn" type="button" id="confirm-ok">답안 제출</button>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+
+  <script src="js/sfx.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>

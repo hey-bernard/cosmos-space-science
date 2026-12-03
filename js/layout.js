@@ -8,6 +8,7 @@
 const SITE_MENU = [
   { label: '태양계',    href: 'solar.html',          page: 'solar' },
   { label: '태양계 3D', href: 'solar3d.html',        page: 'solar3d' },
+  { label: '모의고사',  href: 'exam.html',           page: 'exam' },
   { label: '별과 은하', href: 'index.html#stars',    page: null },
   { label: '우주 탐사', href: 'index.html#explore',  page: null },
   { label: '문제',      href: 'index.html#quiz',     page: null }
