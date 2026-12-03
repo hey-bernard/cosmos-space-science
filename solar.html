@@ -7,6 +7,7 @@
   <meta name="description" content="지구형 행성과 목성형 행성으로 나눠 보는 태양계." />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/solar.css" />
+  <link rel="stylesheet" href="css/cbt.css" />
 </head>
 <body data-page="solar">
   <div id="sky" aria-hidden="true"></div>
@@ -34,8 +35,8 @@
       <section class="panel" id="terrestrial" role="tabpanel" aria-labelledby="tab-terrestrial">
         <p>태양에 가까운 수성·금성·지구·화성. 크기가 작고 밀도가 높으며, 단단한 암석 표면을 가집니다.</p>
         <div class="grid-221">
-          <article class="card planet clickable" style="--c:#a8a29e" data-quiz="mercury" data-sfx="mercury" role="button" tabindex="0" aria-haspopup="dialog" aria-label="수성 — 태양계 문제 풀기">
-            <span class="quiz-hint">문제 풀기 →</span>
+          <article class="card planet clickable" style="--c:#a8a29e" data-exam="mercury" data-sfx="mercury" role="button" tabindex="0" aria-controls="cbt-panel" aria-label="수성 — CBT 모의고사 보기">
+            <span class="quiz-hint">CBT 모의고사 →</span>
             <div class="orb"></div>
             <span class="label">Planet 1</span>
             <h3>수성 (Mercury)</h3>
@@ -178,6 +179,7 @@
   <script src="js/main.js"></script>
 
   <script src="js/quiz-modal.js"></script>
+  <script src="js/cbt-panel.js"></script>
   <script src="js/solar.js"></script>
 </body>
 </html>
