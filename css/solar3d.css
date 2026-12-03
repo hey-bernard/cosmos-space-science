@@ -1,0 +1,153 @@
+/* 태양계 3D 페이지 전용 스타일 (공통 스타일은 style.css) */
+
+body.page-3d { overflow: hidden; }
+.space3d {
+  position: fixed; inset: 64px 0 0 0;
+  background: #000; overflow: hidden;
+}
+.space-canvas, .space-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.space-canvas canvas { touch-action: none; }
+.label-layer { position: absolute; inset: 0; pointer-events: none; }
+
+/* ── 천체 이름표 ── */
+.body-label {
+  pointer-events: auto; cursor: pointer;
+  font: 500 .74rem/1 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: rgba(232, 232, 240, .78);
+  padding: 4px 9px; margin-bottom: 4px;
+  background: rgba(0, 0, 0, .35); border: 1px solid transparent; border-radius: 999px;
+  white-space: nowrap; transition: color .2s, border-color .2s, background .2s;
+}
+.body-label.dwarf { font-size: .66rem; color: rgba(160, 200, 230, .7); }
+.body-label.star { color: #fde68a; }
+.body-label:hover, .body-label.hover { color: #fff; border-color: rgba(139, 92, 246, .7); }
+.body-label.active { color: #fff; background: rgba(139, 92, 246, .35); border-color: var(--nebula); }
+
+/* ── 화면 위 안내(HUD) 공통 ── */
+.hud-title, .info-panel, .body-chips, .hud-controls { position: absolute; z-index: 2; }
+.glass {
+  background: rgba(11, 11, 16, .78); backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+}
+
+.hud-title { top: 22px; left: 24px; pointer-events: none; max-width: 360px; }
+.hud-title h1 { font-size: 1.7rem; letter-spacing: -0.02em; margin: 4px 0 6px; }
+.hud-hint { color: var(--text); opacity: .75; font-size: .82rem; }
+.hud-note { color: var(--muted); font-size: .75rem; margin-top: 2px; }
+
+/* ── 정보 패널 ── */
+.info-panel {
+  top: 20px; right: 20px; width: 330px; padding: 22px 22px 20px;
+  background: rgba(11, 11, 16, .82); backdrop-filter: blur(12px);
+  border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 20px 60px -20px rgba(139, 92, 246, .35);
+  animation: panel-in .35s ease;
+}
+.info-panel[hidden] { display: none; }
+@keyframes panel-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.info-x {
+  position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
+  background: transparent; border: 1px solid var(--line); color: var(--muted);
+}
+.info-x:hover { color: var(--text); border-color: var(--muted); }
+.info-panel h2 { font-size: 1.6rem; margin: 6px 0 8px; letter-spacing: -0.01em; }
+.info-panel h2 small { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-left: 8px; font-weight: 400; }
+.info-desc { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.info-facts {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px;
+  margin: 16px 0 18px; padding: 12px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+  font-size: .84rem;
+}
+.info-facts dt { color: var(--muted); }
+.info-facts dd { font-family: var(--mono); color: var(--star); text-align: right; }
+.info-actions { display: flex; gap: 8px; }
+.info-actions .btn { flex: 1; padding: 10px 14px; }
+
+/* ── 아래: 천체 바로가기 칩 ── */
+.body-chips {
+  left: 50%; bottom: 74px; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 5px; max-width: calc(100% - 32px); overflow-x: auto;
+  background: rgba(11, 11, 16, .72); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 999px; scrollbar-width: none;
+}
+.body-chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  padding: 6px 11px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--muted); font-size: .8rem; white-space: nowrap; transition: color .2s, background .2s;
+}
+.chip i { width: 7px; height: 7px; border-radius: 50%; }
+.chip:hover { color: var(--text); }
+.chip.active { color: var(--text); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--nebula); }
+.chip-sep { flex: 0 0 1px; background: var(--line); margin: 6px 4px; }
+
+/* ── 아래: 시간·보기 조작 ── */
+.hud-controls {
+  left: 50%; bottom: 20px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 5px;
+  background: rgba(11, 11, 16, .78); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
+}
+.speed { display: flex; gap: 2px; }
+.speed button, .hud-btn {
+  background: transparent; border: 0; color: var(--muted);
+  padding: 6px 11px; border-radius: 999px; font-family: var(--mono); font-size: .76rem;
+  transition: color .2s, background .2s;
+}
+.speed button:hover, .hud-btn:hover { color: var(--text); }
+.speed button[aria-pressed="true"] { background: var(--nebula); color: #fff; }
+.hud-btn[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.hud-sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.elapsed { font-family: var(--mono); color: var(--star); font-size: .76rem; padding: 0 12px 0 8px; min-width: 7.5em; text-align: right; }
+
+/* ── 불러오는 중 ── */
+.space-loading {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-content: center; justify-items: center; gap: 18px;
+  background: #000; color: var(--muted); font-size: .9rem;
+  transition: opacity .7s ease;
+}
+.space-loading.done { opacity: 0; pointer-events: none; }
+.orbit-spinner {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 1px solid var(--line); position: relative;
+  animation: spin 1.6s linear infinite;
+}
+.orbit-spinner::before {
+  content: ""; position: absolute; inset: 24px; border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #f59e0b 60%, transparent 70%);
+  box-shadow: 0 0 18px #f59e0b;
+}
+.orbit-spinner span {
+  position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: var(--star); box-shadow: 0 0 10px var(--star);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.space-error {
+  position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; text-align: center;
+  padding: 24px; background: #000;
+}
+.space-error[hidden] { display: none; }
+.space-error h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.space-error p { color: var(--muted); max-width: 440px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spinner { animation-duration: 6s; }
+  .info-panel { animation: none; }
+}
+
+/* ── 좁은 화면 ── */
+@media (max-width: 760px) {
+  .hud-title { top: 14px; left: 16px; }
+  .hud-title h1 { font-size: 1.3rem; }
+  .hud-note { display: none; }
+  .info-panel {
+    top: auto; left: 12px; right: 12px; bottom: 118px; width: auto;
+    max-height: 46vh; overflow-y: auto; padding: 18px;
+  }
+  .info-facts { margin: 10px 0 12px; }
+  .body-chips { bottom: 66px; }
+  .hud-controls { bottom: 12px; max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+  .elapsed { display: none; }
+}

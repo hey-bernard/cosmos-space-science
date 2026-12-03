@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>태양계 3D · COSMOS 우주과학 탐험</title>
+  <meta name="description" content="태양과 행성, 왜소행성을 3D 우주에서 직접 돌려 보고 문제를 풀어 보세요." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/solar3d.css" />
+  <!-- Three.js 를 어디서 불러올지 알려 주는 주소록 (버전 고정) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-page="solar3d" class="page-3d">
+  <div id="site-header"></div>
+
+  <main class="space3d" id="space3d">
+    <!-- 3D 화면 (js/solar3d/main.js 가 채움) -->
+    <div class="space-canvas" id="space-canvas"></div>
+
+    <!-- 왼쪽 위: 제목 -->
+    <div class="hud-title">
+      <span class="label">02 · Solar System 3D</span>
+      <h1>태양계 3D</h1>
+      <p class="hud-hint">드래그 회전 · 휠 확대 · 천체를 눌러 자세히 보기</p>
+      <p class="hud-note">크기와 거리는 한눈에 보이도록 조정했어요</p>
+    </div>
+
+    <!-- 오른쪽: 고른 천체 정보 -->
+    <aside class="info-panel" id="info-panel" aria-live="polite" hidden>
+      <button class="info-x" id="info-x" type="button" aria-label="정보 닫고 전체 보기">✕</button>
+      <span class="label" id="info-type"></span>
+      <h2 id="info-name"></h2>
+      <p class="info-desc" id="info-desc"></p>
+      <dl class="info-facts" id="info-facts"></dl>
+      <div class="info-actions">
+        <button class="btn" id="info-quiz" type="button">문제 풀기</button>
+        <button class="btn ghost" id="info-home" type="button">전체 보기</button>
+      </div>
+    </aside>
+
+    <!-- 아래: 천체 바로가기 -->
+    <nav class="body-chips" id="body-chips" aria-label="천체 바로가기"></nav>
+
+    <!-- 아래: 시간 · 보기 조작 -->
+    <div class="hud-controls">
+      <div class="speed" role="group" aria-label="시간 속도">
+        <button type="button" data-speed="0" aria-label="일시정지">❚❚</button>
+        <button type="button" data-speed="0.25">0.25×</button>
+        <button type="button" data-speed="1">1×</button>
+        <button type="button" data-speed="4">4×</button>
+        <button type="button" data-speed="20">20×</button>
+      </div>
+      <span class="hud-sep"></span>
+      <button class="hud-btn" id="toggle-orbits" type="button" aria-pressed="true">궤도</button>
+      <button class="hud-btn" id="toggle-labels" type="button" aria-pressed="true">이름</button>
+      <button class="hud-btn" id="btn-home" type="button">전체 보기</button>
+      <span class="elapsed" id="elapsed">경과 0일</span>
+    </div>
+
+    <!-- 불러오는 중 / 오류 -->
+    <div class="space-loading" id="space-loading">
+      <div class="orbit-spinner" aria-hidden="true"><span></span></div>
+      <p>우주를 만드는 중…</p>
+    </div>
+    <div class="space-error" id="space-error" hidden>
+      <h2></h2>
+      <p></p>
+    </div>
+  </main>
+
+  <script src="js/sfx.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quiz-modal.js"></script>
+  <script type="module" src="js/solar3d/main.js"></script>
+</body>
+</html>

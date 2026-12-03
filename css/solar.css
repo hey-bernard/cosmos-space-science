@@ -1,0 +1,89 @@
+/* 태양계 페이지 전용 스타일 (공통 스타일은 style.css) */
+
+.breadcrumb {
+  font-family: var(--mono); font-size: .8rem; color: var(--muted);
+  padding-top: 40px;
+}
+.breadcrumb a:hover { color: var(--text); }
+
+.page-hero { padding: 28px 0 36px; }
+.page-hero h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1.15;
+  letter-spacing: -0.02em; margin: 14px 0 16px;
+}
+.page-hero p { color: var(--muted); max-width: 620px; }
+
+/* ── 탭 내비게이션: 지구형 / 목성형 전환 ── */
+.tabs {
+  position: sticky; top: 64px; z-index: 10;
+  display: flex; gap: 6px; padding: 6px;
+  background: rgba(11, 11, 16, .85); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 999px;
+  width: fit-content; margin-bottom: 28px;
+}
+.tab {
+  background: transparent; border: 0; border-radius: 999px;
+  padding: 9px 22px; font-size: .95rem; color: var(--muted);
+  transition: background .2s, color .2s;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { background: var(--nebula); color: #fff; font-weight: 600; }
+.tab small { font-family: var(--mono); font-size: .7rem; margin-left: 6px; opacity: .7; }
+
+.panel { padding-bottom: 56px; }
+.panel[hidden] { display: none; }
+.panel > p { color: var(--muted); margin-bottom: 20px; max-width: 640px; }
+.panel { animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+/* ── 2 · 2 · 1 그리드 ── */
+.grid-221 {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.grid-221 .wide { grid-column: 1 / -1; }
+
+/* 행성 카드 */
+.planet { display: flex; flex-direction: column; }
+.planet .orb {
+  width: 44px; height: 44px; border-radius: 50%; margin-bottom: 14px;
+  background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), var(--c, #888);
+  box-shadow: 0 0 24px -4px var(--c, #888);
+}
+.planet dl {
+  margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px;
+  font-size: .8rem;
+}
+.planet p { margin-bottom: 14px; }
+.planet dt { color: var(--muted); }
+.planet dd { font-family: var(--mono); color: var(--star); text-align: right; }
+
+/* 하단 1칸: 비교 요약 카드 */
+.summary h3 { margin-bottom: 14px; }
+.summary table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.summary th, .summary td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.summary th { color: var(--muted); font-weight: 500; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; }
+.summary td:not(:first-child) { font-family: var(--mono); color: var(--star); }
+.summary tr:last-child td { border-bottom: 0; }
+.summary .note { margin-top: 14px; font-size: .88rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+
+.back { margin: 0 0 24px; }
+
+@media (max-width: 640px) {
+  .grid-221 { grid-template-columns: 1fr; }
+  .tabs { width: 100%; }
+  .tab { flex: 1; padding: 9px 10px; }
+}
+
+/* 클릭하면 팝업이 열리는 행성 카드 */
+.planet.clickable { position: relative; cursor: pointer; }
+.planet.clickable:hover,
+.planet.clickable:focus-visible { border-color: var(--nebula); outline: none; }
+.quiz-hint {
+  position: absolute; top: 20px; right: 20px;
+  font-size: .78rem; color: var(--nebula);
+  padding: 4px 10px; border: 1px solid rgba(139, 92, 246, .4); border-radius: 999px;
+}
+.planet.clickable:hover .quiz-hint { background: var(--nebula); color: #fff; }

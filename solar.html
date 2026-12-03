@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>태양계 · COSMOS 우주과학 탐험</title>
+  <meta name="description" content="지구형 행성과 목성형 행성으로 나눠 보는 태양계." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/solar.css" />
+</head>
+<body data-page="solar">
+  <div id="sky" aria-hidden="true"></div>
+
+  <div id="site-header"></div>
+
+  <div class="layout no-side">
+    <!-- 메인: 2 · 2 · 1 레이아웃 -->
+    <main>
+      <p class="breadcrumb"><a href="index.html">HOME</a> / SOLAR SYSTEM</p>
+
+      <section class="page-hero">
+        <span class="label">01 · Solar System</span>
+        <h1>태양계</h1>
+        <p>약 46억 년 전 가스와 먼지 구름에서 태어난 태양계에는 8개의 행성이 있습니다. 단단한 암석으로 된 <b>지구형 행성</b>과, 크고 가벼운 <b>목성형 행성</b>으로 나눠 살펴보세요.</p>
+      </section>
+
+      <!-- 탭 내비게이션 -->
+      <div class="tabs" role="tablist" aria-label="행성 분류">
+        <button class="tab" role="tab" id="tab-terrestrial" aria-controls="terrestrial" aria-selected="true">지구형 행성<small>4</small></button>
+        <button class="tab" role="tab" id="tab-jovian" aria-controls="jovian" aria-selected="false" tabindex="-1">목성형 행성<small>4</small></button>
+      </div>
+
+      <!-- 패널 1: 지구형 행성 -->
+      <section class="panel" id="terrestrial" role="tabpanel" aria-labelledby="tab-terrestrial">
+        <p>태양에 가까운 수성·금성·지구·화성. 크기가 작고 밀도가 높으며, 단단한 암석 표면을 가집니다.</p>
+        <div class="grid-221">
+          <article class="card planet clickable" style="--c:#a8a29e" data-quiz="mercury" data-sfx="mercury" role="button" tabindex="0" aria-haspopup="dialog" aria-label="수성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 1</span>
+            <h3>수성 (Mercury)</h3>
+            <p>태양에서 가장 가깝고 가장 작은 행성. 대기가 거의 없어 낮과 밤의 온도 차가 매우 큽니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 4,880 km</dd>
+              <dt>공전 주기</dt><dd>약 88일</dd>
+            </dl>
+          </article>
+          <article class="card planet clickable" style="--c:#e9c46a" data-quiz="venus" data-sfx="venus" role="button" tabindex="0" aria-haspopup="dialog" aria-label="금성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 2</span>
+            <h3>금성 (Venus)</h3>
+            <p>두꺼운 이산화탄소 대기의 온실효과로 태양계에서 가장 뜨거운 행성. 자전 방향이 다른 행성과 반대입니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 12,104 km</dd>
+              <dt>표면 온도</dt><dd>약 465 °C</dd>
+            </dl>
+          </article>
+          <article class="card planet clickable" style="--c:#3b82f6" data-quiz="earth" data-sfx="earth" role="button" tabindex="0" aria-haspopup="dialog" aria-label="지구 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 3</span>
+            <h3>지구 (Earth)</h3>
+            <p>표면에 액체 상태의 물이 있고, 생명체가 확인된 유일한 행성입니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 12,742 km</dd>
+              <dt>공전 주기</dt><dd>약 365.25일</dd>
+            </dl>
+          </article>
+          <article class="card planet clickable" style="--c:#dc6b4a" data-quiz="mars" data-sfx="mars" role="button" tabindex="0" aria-haspopup="dialog" aria-label="화성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 4</span>
+            <h3>화성 (Mars)</h3>
+            <p>산화철 먼지로 붉게 보이는 행성. 태양계에서 가장 높은 화산인 올림푸스 산이 있습니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 6,779 km</dd>
+              <dt>하루 길이</dt><dd>약 24시간 37분</dd>
+            </dl>
+          </article>
+          <article class="card summary wide">
+            <span class="label">Compare</span>
+            <h3>지구형 행성 한눈에 비교</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>행성</th><th>지름</th><th>공전 주기</th><th>위성 수</th></tr></thead>
+                <tbody>
+                  <tr><td>수성</td><td>4,880 km</td><td>88일</td><td>0</td></tr>
+                  <tr><td>금성</td><td>12,104 km</td><td>225일</td><td>0</td></tr>
+                  <tr><td>지구</td><td>12,742 km</td><td>365.25일</td><td>1</td></tr>
+                  <tr><td>화성</td><td>6,779 km</td><td>687일</td><td>2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">공통점: 암석과 금속으로 이루어져 밀도가 높고, 고리가 없으며 위성이 적거나 없습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 패널 2: 목성형 행성 -->
+      <section class="panel" id="jovian" role="tabpanel" aria-labelledby="tab-jovian" hidden>
+        <p>소행성대 너머의 목성·토성·천왕성·해왕성. 크기가 크고 밀도가 낮으며, 단단한 표면 대신 두꺼운 대기를 가집니다.</p>
+        <div class="grid-221">
+          <article class="card planet clickable" style="--c:#d6a77a" data-quiz="jupiter" data-sfx="jupiter" role="button" tabindex="0" aria-haspopup="dialog" aria-label="목성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 5</span>
+            <h3>목성 (Jupiter)</h3>
+            <p>태양계에서 가장 큰 행성. 지구보다 큰 폭풍인 대적점이 수백 년째 관측되고 있습니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 139,820 km</dd>
+              <dt>크기</dt><dd>지구의 약 11배</dd>
+            </dl>
+          </article>
+          <article class="card planet clickable" style="--c:#e5cf9b" data-quiz="saturn" data-sfx="saturn" role="button" tabindex="0" aria-haspopup="dialog" aria-label="토성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 6</span>
+            <h3>토성 (Saturn)</h3>
+            <p>얼음과 암석 조각으로 된 화려한 고리가 특징. 평균 밀도가 물보다 낮은 유일한 행성입니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 116,460 km</dd>
+              <dt>대표 위성</dt><dd>타이탄</dd>
+            </dl>
+          </article>
+          <article class="card planet clickable" style="--c:#7dd3fc" data-quiz="uranus" data-sfx="uranus" role="button" tabindex="0" aria-haspopup="dialog" aria-label="천왕성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 7</span>
+            <h3>천왕성 (Uranus)</h3>
+            <p>자전축이 약 98° 기울어져 거의 옆으로 누운 채 태양을 돕니다. 대기의 메테인 때문에 청록색으로 보입니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 50,724 km</dd>
+              <dt>자전축 기울기</dt><dd>약 98°</dd>
+            </dl>
+          </article>
+          <article class="card planet clickable" style="--c:#4f6fe0" data-quiz="neptune" data-sfx="neptune" role="button" tabindex="0" aria-haspopup="dialog" aria-label="해왕성 — 태양계 문제 풀기">
+            <span class="quiz-hint">문제 풀기 →</span>
+            <div class="orb"></div>
+            <span class="label">Planet 8</span>
+            <h3>해왕성 (Neptune)</h3>
+            <p>태양에서 가장 먼 행성. 태양계에서 가장 강한 바람이 부는 곳으로 알려져 있습니다.</p>
+            <dl>
+              <dt>지름</dt><dd>약 49,244 km</dd>
+              <dt>대표 위성</dt><dd>트리톤</dd>
+            </dl>
+          </article>
+          <article class="card summary wide">
+            <span class="label">Compare</span>
+            <h3>목성형 행성 한눈에 비교</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>행성</th><th>지름</th><th>공전 주기</th><th>하루 길이</th></tr></thead>
+                <tbody>
+                  <tr><td>목성</td><td>139,820 km</td><td>11.9년</td><td>약 9시간 56분</td></tr>
+                  <tr><td>토성</td><td>116,460 km</td><td>29.5년</td><td>약 10시간 33분</td></tr>
+                  <tr><td>천왕성</td><td>50,724 km</td><td>84년</td><td>약 17시간 14분</td></tr>
+                  <tr><td>해왕성</td><td>49,244 km</td><td>165년</td><td>약 16시간 6분</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">공통점: 수소·헬륨 등 가벼운 물질로 이루어져 밀도가 낮고, 네 행성 모두 고리와 많은 위성을 가집니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <a href="index.html" class="btn ghost back">← 홈으로 돌아가기</a>
+    </main>
+
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/sfx.js"></script>
+
+  <script src="js/layout.js"></script>
+
+  <script src="js/main.js"></script>
+
+  <script src="js/quiz-modal.js"></script>
+  <script src="js/solar.js"></script>
+</body>
+</html>
